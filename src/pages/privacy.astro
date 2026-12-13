@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+---
+<Base
+  title="Privacy — MeetCost"
+  description="What MeetCost records when you use the meeting cost calculator, and what it never sees."
+  canonical="/privacy"
+>
+  <Nav />
+  <main class="privacy">
+    <h1>Privacy</h1>
+    <p class="updated">Last updated: 13 December 2026</p>
+
+    <p>
+      MeetCost has no accounts and sets no cookies. The calculator runs in your browser, so the
+      people, rates and times you enter are never sent to us.
+    </p>
+
+    <h2>Who is responsible</h2>
+    <p>Matej Doljak, Slovenia. Contact: <a href="mailto:matej@matejdoljak.com">matej@matejdoljak.com</a>.</p>
+
+    <h2>Counting visits</h2>
+    <p>
+      We count visits with our own tool, SitePilot, on a server we rent from OVH. It records page
+      views, the page you came from, the type of device and browser, clicks on links and buttons, and
+      whether the calculator or timer was used. It uses your IP address only to calculate a code that
+      changes every day, and does not store it. If Do Not Track or Global Privacy Control is switched
+      on in your browser, it records nothing. We keep this data for up to two years.
+    </p>
+    <p>
+      Cloudflare Web Analytics (Cloudflare, Inc.) also counts visits, without cookies. The legal basis
+      for both is our legitimate interest in knowing which pages are useful (Article 6(1)(f) GDPR).
+    </p>
+
+    <h2>Who else handles data</h2>
+    <p>
+      Netlify, Inc. hosts the site and Google serves its fonts. As with any website, your browser sends
+      them your IP address when a page loads. Netlify, Cloudflare and Google may process data in the
+      USA. We do not sell data or use it for advertising.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      You can ask for access to your data, its correction or deletion, or object to its use. Write to
+      the address above. You can also complain to your data protection authority, in Slovenia the
+      <a href="https://www.ip-rs.si/">Information Commissioner</a>.
+    </p>
+  </main>
+</Base>
+
+<style>
+  .privacy{max-width:680px;margin:0 auto;padding:48px 24px 80px;position:relative;z-index:1;line-height:1.8;font-size:16px}
+  h1{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.15;letter-spacing:-0.5px;margin-bottom:12px}
+  h2{font-size:24px;font-weight:700;line-height:1.3;margin:40px 0 12px;letter-spacing:-0.3px}
+  p{margin-bottom:20px;color:rgba(232,232,240,0.85)}
+  p a{text-decoration:underline;text-underline-offset:3px}
+  .updated{font-size:13px;color:var(--text-dim);font-family:var(--font-mono);margin-bottom:32px}
+</style>

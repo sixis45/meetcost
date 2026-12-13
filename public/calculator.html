@@ -440,7 +440,11 @@
     }
     function updateYearly(){var y=qD.cost*parseInt($("qFreq").value,10)*48,el=$("qYearly");el.textContent=y>=1000?S()+Math.round(y).toLocaleString("en"):S()+y.toFixed(0);el.style.setProperty("--chars",el.textContent.length)}
     function showQuickFinal(){var el=$("qCost");el.textContent=fmtQ(qD.cost);setHeat(qD.cost);setScale($("qResultScale"),qD.cost);markComps($("qComps"),qD.cost)}
+    // The calculator sits in a frame, so the page around it reports that it was used.
+    // Only the event name is sent, never the numbers.
+    function report(name){try{var sp=window.parent!==window&&window.parent.sitepilot;if(sp)sp("track",name)}catch(e){}}
     function calcQuick(){
+      report("calculate");
       ["qPeople","qRate","qDur"].forEach(function(id){clampInput($(id))});
       qD.p=parseInt($("qPeople").value,10)||5;qD.r=parseFloat($("qRate").value)||35;qD.d=parseInt($("qDur").value,10)||30;qD.cost=qD.p*qD.r*qD.d/60;
       var el=$("qCost"),sc=$("qResultScale"),list=$("qComps"),to=qD.cost,big=to>=1000;
@@ -481,6 +485,7 @@
     function lock(on){["modeTabs","curToggle"].forEach(function(id){var g=$(id);g.classList.toggle("locked",on);g.title=on?"End the meeting to change this":"";g.querySelectorAll("button").forEach(function(b){b.disabled=on})})}
     function setLiveState(s){$("timerSection").dataset.state=s;$("liveBadgeText").textContent={live:"Live",paused:"Paused",ended:"Meeting ended"}[s];$("pauseLabel").textContent=s==="paused"?"Resume":"Pause";$("pauseBtn").disabled=$("stopBtn").disabled=s==="ended"}
     function startLive(){
+      report("timer_start");
       ["lPeople","lRate"].forEach(function(id){clampInput($(id))});
       lP=parseInt($("lPeople").value,10)||5;lR=parseFloat($("lRate").value)||35;lCPS=lP*lR/3600;
       $("livePerMin").textContent="Burning "+S()+(lP*lR/60).toFixed(2)+" a minute";
