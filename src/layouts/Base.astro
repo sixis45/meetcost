@@ -39,10 +39,11 @@ const fullCanonical = canonical ? `${siteUrl}${canonical}` : Astro.url.href;
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-  <!-- Fonts -->
+  <!-- Fonts: Anybody (self-hosted, same file as the calculator) for headings and figures, Outfit for text -->
+  <link rel="preload" href="/fonts/anybody-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Structured Data -->
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -57,18 +58,56 @@ const fullCanonical = canonical ? `${siteUrl}${canonical}` : Astro.url.href;
   })} />
 
   <style is:global>
+    @font-face{font-family:"Anybody";src:url("/fonts/anybody-latin-var.woff2") format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+    /*
+      The calculator sets the look: banknote green-black, the brand mint, and a heat ramp that
+      runs mint, lime, amber, orange, red as money gets spent. Heat colours carry meaning (how
+      expensive something is), so they are used for figures, never for decoration.
+    */
     :root {
-      --bg: #0a0a0f; --surface: #13131a; --surface-2: #1a1a24; --border: #2a2a3a;
-      --text: #e8e8f0; --text-dim: #8888a0; --accent: #00e88f;
-      --accent-glow: rgba(0,232,143,0.15); --red: #ff4466;
-      --red-glow: rgba(255,68,102,0.12); --orange: #ff9933;
-      --font-display: 'Outfit', sans-serif; --font-mono: 'DM Mono', monospace;
+      color-scheme: dark;
+      --bg: #050d09; --surface: #0a1912; --surface-2: #0f2219;
+      --border: rgba(0,232,143,.16); --rule: rgba(243,251,246,.14);
+      --text: #f3fbf6; --text-soft: rgba(243,251,246,.86); --text-dim: #a3b8ad;
+      --accent: #00e88f; --on-accent: #03140c; --accent-glow: rgba(0,232,143,.14);
+      --heat-0: #00e88f; --heat-1: #a5e83c; --heat-2: #ffc23d; --heat-3: #ff9933; --heat-4: #ff4466;
+      --red: #ff4466; --orange: #ff9933;
+      --font-display: "Anybody", "Arial Narrow", Arial, sans-serif;
+      --font-body: "Outfit", system-ui, sans-serif;
+      --out: cubic-bezier(.2,.8,.2,1);
     }
     *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:var(--font-display);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+    html{background:var(--bg)}
+    body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
     a{color:var(--accent);text-decoration:none}
     a:hover{text-decoration:underline}
-    .bg-gradient{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(0,232,143,.06) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 80%,rgba(255,68,102,.04) 0%,transparent 50%)}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .bg-gradient{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 55% at 50% -12%,rgba(0,232,143,.10) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 85% 85%,rgba(18,201,180,.05) 0%,transparent 55%)}
+
+    /* Shared pieces */
+    .page-title{font-family:var(--font-display);font-size:clamp(32px,6.6vw,54px);line-height:1.06;font-variation-settings:"wdth" 108,"wght" 780;letter-spacing:-.01em;text-wrap:balance}
+    .deck{font-size:clamp(17px,2.4vw,19px);line-height:1.6;color:var(--text-dim);max-width:60ch}
+    .figure{font-family:var(--font-display);font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 112,"wght" 800;line-height:1}
+    /* A dark green panel, like the calculator, with the banknote seal in its corner */
+    .panel{position:relative;isolation:isolate;overflow:hidden;overflow:clip;border-radius:26px;background:radial-gradient(110% 90% at 0% 0%,rgba(0,232,143,.13),transparent 62%),var(--surface);box-shadow:inset 0 0 0 1.5px var(--border)}
+    .panel::before{content:"";position:absolute;z-index:-1;top:-300px;right:-300px;width:560px;height:560px;background:var(--accent);opacity:.16;-webkit-mask:url(/seal.svg) center/contain no-repeat;mask:url(/seal.svg) center/contain no-repeat;pointer-events:none}
+    .pill-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;white-space:nowrap;border-radius:999px;background:var(--accent);color:var(--on-accent);font-family:var(--font-display);font-size:18px;font-variation-settings:"wdth" 118,"wght" 800;box-shadow:0 14px 30px -14px var(--accent);transition:transform .15s var(--out),box-shadow .3s}
+    .pill-btn:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 20px 40px -14px var(--accent)}
+    .pill-btn:active{transform:translateY(0) scale(.98)}
+    @media(max-width:360px){.pill-btn{padding:0 22px;font-size:16px}}
+
+    /* Long-form text: articles, the privacy page, the notes under the calculator */
+    .prose{font-size:17px;line-height:1.75;color:var(--text-soft)}
+    .prose h2{font-family:var(--font-display);font-size:clamp(23px,4.4vw,29px);line-height:1.18;font-variation-settings:"wdth" 106,"wght" 740;letter-spacing:-.005em;color:var(--text);margin:52px 0 14px;text-wrap:balance}
+    .prose h3{font-size:19px;font-weight:600;color:var(--text);margin:36px 0 10px}
+    .prose p{margin-bottom:20px}
+    .prose strong{color:var(--text);font-weight:600}
+    .prose a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+    .prose a:hover{text-decoration-thickness:2px}
+    .prose ul,.prose ol{margin:0 0 22px 22px}
+    .prose li{margin-bottom:8px;padding-left:4px}
+    .prose li::marker{color:var(--accent)}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
   </style>
 
   <!-- SitePilot: our own cookieless visitor statistics, described on /privacy -->

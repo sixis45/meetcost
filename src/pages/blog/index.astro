@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
 
 const posts = [
   { slug: 'how-much-do-meetings-cost', title: 'How Much Do Meetings Really Cost?', description: 'The average company wastes $25,000+ per employee per year on meetings.', date: '2026-02-14', readTime: '5 min', icon: '💸', tag: 'Data' },
@@ -25,62 +26,76 @@ const posts = [
   { slug: 'cancel-recurring-meetings', title: 'Cancel Recurring Meetings', description: 'How to identify and justify cutting meetings — with data that works.', date: '2026-02-05', readTime: '4 min', icon: '🗑️', tag: 'Playbook' },
   { slug: 'zoom-meeting-cost', title: 'The True Cost of Zoom Meetings', description: 'The salary cost dwarfs your Zoom subscription by 100×.', date: '2026-02-04', readTime: '4 min', icon: '📹', tag: 'Analysis' },
 ];
+const [lead, ...rest] = posts;
 ---
 <Base title="Meeting Cost Insights & Statistics — MeetCost Blog" description="Data-driven articles about meeting costs, meeting productivity, and how to reduce wasted time." canonical="/blog">
   <Nav />
-  <section class="blog-page">
-    <div class="blog-header">
-      <h1>Insights</h1>
-      <p>The data behind your most expensive habit.</p>
-    </div>
-    <div class="grid">
-      {posts.map((post, i) => (
-        <a href={`/blog/${post.slug}`} class="card">
-          <div class="card-icon">{post.icon}</div>
-          <div class="card-tag">{post.tag}</div>
-          <h2 class="card-title">{post.title}</h2>
-          <p class="card-desc">{post.description}</p>
-          <div class="card-footer">
-            <span class="card-time">{post.readTime}</span>
-            <span class="card-arrow">→</span>
+  <main class="blog-page">
+    <header class="blog-head">
+      <h1 class="page-title">Insights</h1>
+      <p class="deck">The data behind your most expensive habit.</p>
+    </header>
+
+    <article class="panel lead">
+      <p class="meta"><span class="topic">{lead.tag}</span><span>{lead.readTime} read</span></p>
+      <h2 class="lead-title"><a href={`/blog/${lead.slug}`} class="stretch">{lead.title}</a></h2>
+      <p class="lead-desc">{lead.description}</p>
+      <span class="pill-btn" aria-hidden="true">Read the article</span>
+    </article>
+
+    <ul class="post-list">
+      {rest.map((post) => (
+        <li class="post">
+          <p class="post-topic">{post.tag}</p>
+          <div class="post-main">
+            <h2 class="post-title"><a href={`/blog/${post.slug}`} class="stretch">{post.title}</a></h2>
+            <p class="post-desc">{post.description}</p>
           </div>
-        </a>
+          <p class="post-time">{post.readTime}<span class="vh"> read</span></p>
+        </li>
       ))}
-    </div>
-  </section>
+    </ul>
+  </main>
+  <Footer />
 </Base>
 
 <style>
-  .blog-page{max-width:960px;margin:0 auto;padding:48px 24px 80px;position:relative;z-index:1}
-  .blog-header{text-align:center;margin-bottom:48px}
-  .blog-header h1{font-size:36px;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
-  .blog-header p{font-size:16px;color:var(--text-dim);font-weight:300}
+  .blog-page{max-width:760px;margin:0 auto;padding:44px 24px 40px;position:relative;z-index:1}
+  .blog-head{margin-bottom:32px}
+  .blog-head .page-title{margin-bottom:10px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* One link per entry; its hit area covers the whole entry */
+  .stretch{color:inherit;text-decoration:none}
+  .stretch::after{content:"";position:absolute;inset:0;border-radius:inherit}
+  .stretch:hover{text-decoration:none}
+  .stretch:focus-visible{outline:none}
+  .stretch:focus-visible::after{outline:3px solid var(--accent);outline-offset:3px}
+  /* The lead panel clips its overflow, so its focus ring sits just inside the edge */
+  .lead .stretch::after{border-radius:26px}
+  .lead .stretch:focus-visible::after{outline-offset:-5px}
 
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  /* The newest essential read, in a calculator panel */
+  .lead{padding:30px 32px 32px;margin-bottom:28px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--text-dim);margin-bottom:14px}
+  .topic{color:var(--accent);font-weight:600}
+  .lead-title{font-family:var(--font-display);font-size:clamp(30px,6.4vw,48px);line-height:1.06;font-variation-settings:"wdth" 110,"wght" 800;letter-spacing:-.01em;max-width:16ch;margin-bottom:14px;text-wrap:balance}
+  .lead-desc{font-size:18px;line-height:1.55;color:var(--text-soft);max-width:44ch;margin-bottom:24px}
+  .lead:hover .pill-btn{transform:translateY(-2px);box-shadow:0 20px 40px -14px var(--accent)}
 
-  .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-decoration:none;color:var(--text);transition:all .25s;position:relative;overflow:hidden}
-  .card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.3);text-decoration:none}
-  .card:hover .card-arrow{transform:translateX(4px);color:var(--accent)}
-  .card:hover .card-icon{transform:scale(1.1)}
-
-  .card-icon{font-size:28px;margin-bottom:16px;transition:transform .25s}
-
-  .card-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);background:var(--accent-glow);padding:4px 10px;border-radius:6px;margin-bottom:14px;width:fit-content}
-
-  .card-title{font-size:17px;font-weight:700;line-height:1.3;margin-bottom:10px;letter-spacing:-0.2px}
-
-  .card-desc{font-size:13px;color:var(--text-dim);line-height:1.5;flex:1;margin-bottom:16px}
-
-  .card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
-  .card-time{font-size:11px;color:var(--text-dim);font-family:var(--font-mono)}
-  .card-arrow{font-size:16px;color:var(--text-dim);transition:all .25s}
-
-  @media(max-width:768px){
-    .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-    .card{padding:20px}
-    .card-title{font-size:15px}
-  }
-  @media(max-width:480px){
-    .grid{grid-template-columns:1fr;gap:12px}
+  /* Everything else as a list, not a grid of identical cards */
+  .post-list{list-style:none;border-top:1px solid var(--rule)}
+  .post{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr) auto;column-gap:20px;padding:20px 4px;border-bottom:1px solid var(--rule)}
+  .post-topic{font-size:14px;font-weight:600;color:var(--accent);padding-top:5px}
+  .post-title{font-family:var(--font-display);font-size:22px;line-height:1.2;font-variation-settings:"wdth" 104,"wght" 720;margin-bottom:6px;transition:color .15s}
+  .post-desc{font-size:15px;line-height:1.55;color:var(--text-dim)}
+  .post-time{font-size:14px;color:var(--text-dim);padding-top:5px;font-variant-numeric:tabular-nums}
+  .post:hover .post-title{color:var(--accent)}
+  @media(max-width:600px){
+    .blog-page{padding:32px 20px 32px}
+    .lead{padding:24px 22px 26px}
+    .post{grid-template-columns:minmax(0,1fr) auto;row-gap:4px;padding:18px 2px}
+    .post-main{grid-column:1/-1;grid-row:2}
+    .post-topic,.post-time{padding-top:0}
+    .post-title{font-size:20px}
   }
 </style>

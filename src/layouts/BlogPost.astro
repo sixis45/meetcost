@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
@@ -15,21 +16,24 @@ const formattedDate = new Date(date).toLocaleDateString('en-US', { year: 'numeri
 ---
 <Base title={`${title} — MeetCost`} description={description} canonical={canonical} type="article">
   <Nav />
-  <article class="article">
-    <div class="article-header">
-      <div class="article-meta">{formattedDate} · {readTime} read</div>
-      <h1 class="article-title">{title}</h1>
-      <p class="article-desc">{description}</p>
-    </div>
-    <div class="article-body">
-      <slot />
-    </div>
-    <div class="article-cta">
-      <p>Ready to see the real cost?</p>
-      <a href="/" class="cta-btn">Try the Calculator →</a>
-    </div>
-    <p class="article-privacy"><a href="/privacy">Privacy</a></p>
-  </article>
+  <main class="article-page">
+    <article class="article">
+      <header class="article-head">
+        <p class="article-meta"><time datetime={date}>{formattedDate}</time><span>{readTime} read</span></p>
+        <h1 class="page-title">{title}</h1>
+        <p class="deck">{description}</p>
+      </header>
+      <div class="article-body prose">
+        <slot />
+      </div>
+      <aside class="panel article-cta" aria-labelledby="ctaTitle">
+        <p class="cta-title" id="ctaTitle">Ready to see the real cost?</p>
+        <p class="cta-text">Put in who is in the room, what they earn and how long it runs.</p>
+        <a href="/" class="pill-btn">Try the calculator</a>
+      </aside>
+    </article>
+  </main>
+  <Footer />
 
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
@@ -46,26 +50,22 @@ const formattedDate = new Date(date).toLocaleDateString('en-US', { year: 'numeri
 </Base>
 
 <style>
-  .article{max-width:680px;margin:0 auto;padding:48px 24px 80px;position:relative;z-index:1}
-  .article-header{margin-bottom:48px;text-align:center}
-  .article-meta{font-size:13px;color:var(--text-dim);margin-bottom:16px;font-family:var(--font-mono)}
-  .article-title{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.15;margin-bottom:16px;letter-spacing:-0.5px}
-  .article-desc{font-size:17px;color:var(--text-dim);line-height:1.6;max-width:520px;margin:0 auto}
-  .article-body{line-height:1.8;font-size:16px;color:var(--text)}
-  .article-body :global(h2){font-size:24px;font-weight:700;margin:48px 0 16px;letter-spacing:-0.3px}
-  .article-body :global(h3){font-size:19px;font-weight:600;margin:36px 0 12px}
-  .article-body :global(p){margin-bottom:20px;color:rgba(232,232,240,0.85)}
-  .article-body :global(strong){color:var(--text);font-weight:600}
-  .article-body :global(ul),.article-body :global(ol){margin:0 0 20px 24px;color:rgba(232,232,240,0.85)}
-  .article-body :global(li){margin-bottom:8px}
-  .article-body :global(blockquote){border-left:3px solid var(--accent);padding:12px 20px;margin:24px 0;background:var(--surface);border-radius:0 8px 8px 0;font-style:italic;color:var(--text-dim)}
-  .article-body :global(.stat-callout){background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:32px;text-align:center;margin:32px 0}
-  .article-body :global(.stat-number){font-family:var(--font-mono);font-size:48px;font-weight:500;color:var(--accent);display:block;margin-bottom:8px}
-  .article-body :global(.stat-label){font-size:14px;color:var(--text-dim)}
-  .article-cta{text-align:center;margin-top:64px;padding:40px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
-  .article-cta p{font-size:18px;font-weight:600;margin-bottom:16px}
-  .article-privacy{margin-top:40px;text-align:center;font-size:13px}
-  .article-privacy a{color:var(--text-dim)}
-  .cta-btn{display:inline-block;padding:14px 32px;background:var(--accent);color:var(--bg);font-weight:700;border-radius:12px;font-size:15px;text-decoration:none;transition:all .2s}
-  .cta-btn:hover{transform:translateY(-1px);box-shadow:0 8px 32px rgba(0,232,143,.3);text-decoration:none}
+  .article-page{position:relative;z-index:1;padding:44px 24px 24px}
+  .article{max-width:680px;margin:0 auto}
+  .article-head{margin-bottom:40px}
+  .article-meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--text-dim);margin-bottom:16px}
+  .article-head .page-title{margin-bottom:16px}
+  /* Stat callouts in the articles look like a calculator result: a big figure on a green panel */
+  .article-body :global(.stat-callout){position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:flex;flex-direction:column;gap:10px;margin:36px 0;padding:28px 30px 26px;border-radius:22px;background:radial-gradient(110% 90% at 0% 0%,rgba(0,232,143,.13),transparent 62%),var(--surface);box-shadow:inset 0 0 0 1.5px var(--border)}
+  .article-body :global(.stat-callout)::before{content:"";position:absolute;z-index:-1;top:-330px;right:-330px;width:560px;height:560px;background:var(--accent);opacity:.16;-webkit-mask:url(/seal.svg) center/contain no-repeat;mask:url(/seal.svg) center/contain no-repeat;pointer-events:none}
+  .article-body :global(.stat-number){font-family:var(--font-display);font-size:clamp(42px,10vw,68px);line-height:1;font-variation-settings:"wdth" 116,"wght" 820;font-variant-numeric:tabular-nums;color:var(--accent);text-shadow:0 0 36px rgba(0,232,143,.35)}
+  .article-body :global(.stat-label){font-size:16px;line-height:1.5;color:var(--text-dim);max-width:42ch}
+  .article-cta{margin-top:56px;padding:32px 32px 34px}
+  .cta-title{font-family:var(--font-display);font-size:clamp(26px,5vw,34px);line-height:1.1;font-variation-settings:"wdth" 110,"wght" 800;margin-bottom:8px}
+  .cta-text{font-size:17px;color:var(--text-dim);margin-bottom:22px;max-width:36ch}
+  @media(max-width:560px){
+    .article-page{padding:32px 20px 16px}
+    .article-body :global(.stat-callout){padding:24px 22px 22px}
+    .article-cta{padding:26px 22px 28px}
+  }
 </style>
