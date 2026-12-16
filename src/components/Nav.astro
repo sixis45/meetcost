@@ -1,25 +1,41 @@
 ---
 const currentPath = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Calculator', current: currentPath === '/' },
+  { href: '/blog', label: 'Insights', current: currentPath.startsWith('/blog') },
+];
 ---
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="/" class="nav-logo">
-      <span class="nav-dot"></span>
-      MeetCost
-    </a>
-    <div class="nav-links">
-      <a href="/" class:list={[{ active: currentPath === '/' }]}>Calculator</a>
-      <a href="/blog" class:list={[{ active: currentPath.startsWith('/blog') }]}>Insights</a>
-    </div>
-  </div>
-</nav>
+<header class="site-head">
+  <nav class="nav" aria-label="Main">
+    <a href="/" class="logo"><span class="logo-coin" aria-hidden="true"></span>MeetCost</a>
+    <ul class="nav-links">
+      {links.map((l) => (
+        <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
 
 <style>
-  .nav{padding:16px 24px;border-bottom:1px solid var(--border);position:relative;z-index:10}
-  .nav-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
-  .nav-logo{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px;text-decoration:none}
-  .nav-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
-  .nav-links{display:flex;gap:24px}
-  .nav-links a{font-size:14px;color:var(--text-dim);text-decoration:none;font-weight:500;transition:color .15s}
-  .nav-links a:hover,.nav-links a.active{color:var(--text)}
+  .site-head{position:relative;z-index:10;border-bottom:1px solid var(--rule)}
+  .nav{max-width:760px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--text);font-family:var(--font-display);font-size:21px;font-variation-settings:"wdth" 118,"wght" 820;letter-spacing:-.01em;text-decoration:none}
+  .logo:hover{text-decoration:none}
+  /* A mint coin: the money the calculator counts */
+  .logo-coin{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,var(--on-accent) 0 3px,transparent 3.5px),radial-gradient(circle,var(--accent) 0 6px,var(--on-accent) 6.5px 7.5px,var(--accent) 8px);box-shadow:0 0 14px rgba(0,232,143,.45)}
+  .nav-links{display:flex;gap:4px;list-style:none;padding:4px;border-radius:999px;background:rgba(243,251,246,.07)}
+  .nav-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:600;color:var(--text-dim);text-decoration:none;transition:color .15s,background .15s}
+  .nav-links a:hover{color:var(--text);background:rgba(243,251,246,.08)}
+  .nav-links a[aria-current="page"]{background:var(--text);color:var(--bg)}
+  @media(max-width:520px){
+    .nav{padding:10px 16px;gap:10px}
+    .logo{gap:8px;font-size:19px;font-variation-settings:"wdth" 108,"wght" 820}
+    .logo-coin{width:18px;height:18px}
+    .nav-links a{padding:0 12px;font-size:14px}
+  }
+  @media(max-width:350px){
+    .nav{padding:10px 12px}
+    .logo-coin{display:none}
+    .nav-links a{padding:0 10px}
+  }
 </style>

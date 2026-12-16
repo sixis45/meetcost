@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import CalculatorFrame from '../components/CalculatorFrame.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <Base
@@ -11,16 +12,19 @@ import CalculatorFrame from '../components/CalculatorFrame.astro';
 >
 <Nav />
 
+<main id="main">
+<h1 class="home-title">Meeting cost calculator</h1>
+
 <div class="calc-wrapper">
   <CalculatorFrame />
 </div>
 
-<section class="seo-content">
+<section class="seo-content" aria-label="About meeting costs">
   <div class="seo-inner">
     <details class="seo-collapse" id="seoDetails">
-      <summary class="seo-trigger">Learn more about meeting costs ↓</summary>
-      <div class="seo-body">
-        <h1>Meeting Cost Calculator — See What Your Meetings Really Cost</h1>
+      <summary class="seo-trigger">Learn more about meeting costs</summary>
+      <div class="seo-body prose">
+        <h2>See What Your Meetings Really Cost</h2>
         <p>
           Meetings are the biggest hidden expense in every company. The average employee spends
           <strong>31 hours per month</strong> in unproductive meetings, and most teams have no idea
@@ -73,48 +77,35 @@ import CalculatorFrame from '../components/CalculatorFrame.astro';
   </div>
 </section>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <p>MeetCost — Free meeting cost calculator. No cookies. No signup. Just math that hurts.</p>
-    <div class="footer-links">
-      <a href="/blog">Insights</a>
-      <a href="/blog/how-much-do-meetings-cost">Meeting Cost Stats</a>
-      <a href="/blog/meeting-cost-by-company-size">Cost by Company Size</a>
-      <a href="/privacy">Privacy</a>
-    </div>
-  </div>
-</footer>
+</main>
+
+<Footer />
 </Base>
 
 <style>
+  .home-title{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 24px 6px;font-family:var(--font-display);font-size:clamp(26px,5.4vw,36px);line-height:1.1;font-variation-settings:"wdth" 108,"wght" 760;letter-spacing:-.01em}
   .calc-wrapper{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:0 8px}
-  .seo-content{position:relative;z-index:1;border-top:1px solid var(--border);margin-top:40px}
-  .seo-inner{max-width:680px;margin:0 auto;padding:48px 24px 40px}
-  .seo-collapse{border:none}
-  .seo-trigger{font-size:14px;font-weight:600;color:var(--accent);cursor:pointer;text-align:center;display:block;padding:12px 24px;transition:all .2s;list-style:none;border:1px solid var(--accent);border-radius:10px;max-width:320px;margin:0 auto;background:var(--accent-glow);letter-spacing:.5px}
+  .seo-content{position:relative;z-index:1;margin-top:24px}
+  .seo-inner{max-width:720px;margin:0 auto;padding:16px 24px 48px}
+  .seo-trigger{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;min-height:48px;margin:0 auto;padding:0 24px;border:1.5px solid rgba(243,251,246,.35);border-radius:999px;font-size:16px;font-weight:600;color:var(--text);cursor:pointer;list-style:none;transition:background .2s,border-color .2s}
   .seo-trigger::-webkit-details-marker{display:none}
-  .seo-trigger:hover{background:rgba(0,232,143,0.2);box-shadow:0 0 20px rgba(0,232,143,0.15)}
-  .seo-body{padding-top:32px}
-  .seo-body h1{font-size:28px;font-weight:800;margin-bottom:20px;letter-spacing:-0.3px}
-  .seo-body h2{font-size:21px;font-weight:700;margin:40px 0 12px}
-  .seo-body p{font-size:16px;line-height:1.8;color:rgba(232,232,240,0.8);margin-bottom:16px}
-  .seo-body strong{color:var(--text);font-weight:600}
-  .site-footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:40px 24px;text-align:center}
-  .footer-inner{max-width:680px;margin:0 auto}
-  .footer-inner p{font-size:13px;color:var(--text-dim);margin-bottom:16px}
-  .footer-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
-  .footer-links a{font-size:13px;color:var(--text-dim);transition:color .15s}
-  .footer-links a:hover{color:var(--accent);text-decoration:none}
+  .seo-trigger::after{content:"";width:8px;height:8px;margin-top:-4px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .25s var(--out)}
+  .seo-collapse[open] .seo-trigger::after{margin-top:4px;transform:rotate(-135deg)}
+  .seo-trigger:hover{background:rgba(243,251,246,.08);border-color:var(--text)}
+  .seo-body{padding-top:16px}
+  .seo-body > h2:first-child{font-size:clamp(28px,5.6vw,40px);margin-top:32px}
+  @media(max-width:560px){.home-title{padding:20px 20px 4px}}
 </style>
 
 <script>
-  // FIX 3: scroll to SEO body when details opens
+  // Bring the notes into view when they are opened
   const det = document.getElementById('seoDetails');
   if(det){
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     det.addEventListener('toggle', () => {
       if(det.open){
         setTimeout(() => {
-          det.querySelector('.seo-body').scrollIntoView({behavior:'smooth', block:'start'});
+          det.querySelector('.seo-body').scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth', block:'start'});
         }, 50);
       }
     });

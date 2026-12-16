@@ -1,0 +1,38 @@
+---
+const links = [
+  { href: '/', label: 'Calculator' },
+  { href: '/blog', label: 'Insights' },
+  { href: '/blog/how-much-do-meetings-cost', label: 'Meeting cost stats' },
+  { href: '/blog/meeting-cost-by-company-size', label: 'Cost by company size' },
+  { href: '/privacy', label: 'Privacy' },
+];
+---
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <p class="foot-word">MeetCost</p>
+      <p class="foot-line">Free meeting cost calculator. No cookies, no signup. Just math that hurts.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-foot{position:relative;z-index:1;isolation:isolate;overflow:hidden;overflow:clip;margin-top:24px;border-top:1px solid var(--rule)}
+  /* The banknote seal again, very faint, so the page ends on the same mark as the calculator */
+  .site-foot::before{content:"";position:absolute;z-index:-1;right:-200px;bottom:-330px;width:560px;height:560px;background:var(--accent);opacity:.1;-webkit-mask:url(/seal.svg) center/contain no-repeat;mask:url(/seal.svg) center/contain no-repeat;pointer-events:none}
+  .foot-inner{max-width:760px;margin:0 auto;padding:40px 24px 48px;display:grid;gap:24px}
+  .foot-word{font-family:var(--font-display);font-size:26px;font-variation-settings:"wdth" 118,"wght" 820;letter-spacing:-.01em;margin-bottom:6px}
+  .foot-line{font-size:15px;line-height:1.55;color:var(--text-dim);max-width:34ch}
+  .foot-links{list-style:none;display:flex;flex-wrap:wrap;gap:4px 20px}
+  .foot-links a{display:inline-flex;align-items:center;min-height:32px;font-size:15px;font-weight:500;color:var(--text-dim)}
+  .foot-links a:hover{color:var(--accent)}
+  @media(min-width:640px){
+    .foot-inner{grid-template-columns:1fr auto;align-items:start}
+    .foot-links{flex-direction:column;gap:2px}
+  }
+</style>
