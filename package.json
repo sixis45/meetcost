@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:build": "node scripts/check-build.mjs",
+    "test:browser": "playwright test",
+    "check": "npm run build && npm run check:build && npm run test:browser"
   },
   "keywords": [],
   "author": "",
@@ -16,5 +19,9 @@
     "astro": "^5.17.2",
     "satori": "^0.67.1",
     "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0"
   }
 }
