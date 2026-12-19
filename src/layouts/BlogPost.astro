@@ -2,6 +2,7 @@
 import Base from './Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { ogFor } from '../og/cards';
 
 interface Props {
   title: string;
@@ -12,9 +13,10 @@ interface Props {
 }
 
 const { title, description, date, readTime, canonical } = Astro.props;
+const og = ogFor((canonical ?? Astro.url.pathname).replace(/^\/|\/$/g, ''));
 const formattedDate = new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
-<Base title={`${title} — MeetCost`} description={description} canonical={canonical} type="article">
+<Base title={`${title} — MeetCost`} description={description} canonical={canonical} ogImage={og.image} ogImageAlt={og.alt} type="article">
   <Nav />
   <main class="article-page">
     <article class="article">

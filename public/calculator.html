@@ -88,10 +88,27 @@
     /* Setup as a sentence */
     .ask{font-family:var(--display);font-size:clamp(24px,8.6cqw,54px);line-height:1.14;font-variation-settings:"wdth" 100,"wght" 500;letter-spacing:-.01em;outline:none}
     .ask .line{display:block}
+    /* On a narrow screen the rate line breaks between the number and "an hour each", never inside either */
+    .nw{white-space:nowrap}
     .num{width:auto;min-width:1.4ch;field-sizing:content;padding:0 .08em;border:0;border-bottom:.08em dashed color-mix(in srgb,var(--ink) 60%,transparent);border-radius:0;background:transparent;font-family:var(--display);font-size:1em;font-variation-settings:"wdth" var(--wdth),"wght" 820;font-variant-numeric:tabular-nums;text-align:center;line-height:1.05;-moz-appearance:textfield;appearance:textfield;touch-action:pan-y;cursor:ew-resize;transition:transform .15s}
     .num::-webkit-inner-spin-button,.num::-webkit-outer-spin-button{-webkit-appearance:none}
     .num:focus{cursor:text;border-bottom-style:solid}
     .num.bump{transform:scale(1.06)}
+    /* Each number sits in a chip with arrows either side: the same sideways move as dragging it */
+    .stepper{display:inline-flex;align-items:baseline;margin:0 .03em;border-radius:.22em;background:color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:inset 0 0 0 max(1.5px,.04em) color-mix(in srgb,var(--ink) 28%,transparent);transition:background .2s,box-shadow .3s}
+    .stepper:hover,.stepper:focus-within{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+    .stepper .num{border-bottom:0;padding:0}
+    .step{align-self:stretch;display:grid;place-items:center;width:.6em;min-width:24px;padding:0;border:0;background:none;color:inherit;cursor:pointer;opacity:.78;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .15s}
+    .step svg{width:max(8px,.2em);height:auto;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .12s}
+    .step:hover{opacity:1}
+    .step:active svg{transform:scale(.8)}
+    .step.limit{opacity:.28;cursor:default}
+    /* A one-off nudge after load, so the arrows get noticed */
+    @keyframes nudgeL{50%{transform:translateX(-.1em)}}
+    @keyframes nudgeR{50%{transform:translateX(.1em)}}
+    .stepper.wave{box-shadow:inset 0 0 0 max(1.5px,.04em) var(--ink),0 0 24px -4px var(--c1)}
+    .stepper.wave .dec svg{animation:nudgeL .45s ease-in-out 2}
+    .stepper.wave .inc svg{animation:nudgeR .45s ease-in-out 2}
     .hint{margin-top:12px;font-size:15px}
     .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
     .chip{min-height:40px;padding:0 15px;border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:999px;background:color-mix(in srgb,var(--base) 40%,transparent);font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
@@ -235,10 +252,10 @@
           <form id="quickSetup" novalidate>
             <p class="ask" id="quickAsk" tabindex="-1">
               <span class="line"><input class="num" id="qPeople" type="number" inputmode="numeric" value="5" min="1" max="100" step="1" data-px="14" aria-label="People in the meeting"> people</span>
-              <span class="line">at <span class="rate-currency">€</span><input class="num" id="qRate" type="number" inputmode="decimal" value="35" min="1" max="1000" step="5" data-px="12" aria-label="Average hourly rate per person"> an hour each</span>
+              <span class="line"><span class="nw">at <span class="rate-currency">€</span><input class="num" id="qRate" type="number" inputmode="decimal" value="35" min="1" max="1000" step="5" data-px="12" aria-label="Average hourly rate per person"></span> <span class="nw">an hour each</span></span>
               <span class="line">for <input class="num" id="qDur" type="number" inputmode="numeric" value="30" min="1" max="600" step="5" data-px="12" aria-label="Meeting length in minutes"> minutes</span>
             </p>
-            <p class="hint">Drag a number sideways, or tap it to type.</p>
+            <p class="hint">Use the arrows, drag a number sideways, or tap it to type.</p>
             <div class="chips" id="durChips" role="group" aria-label="Meeting length">
               <button type="button" class="chip" data-min="15" aria-pressed="false">15 min</button>
               <button type="button" class="chip" data-min="30" aria-pressed="true">30 min</button>
@@ -287,9 +304,9 @@
           <form id="liveSetup" novalidate>
             <p class="ask" id="liveAsk" tabindex="-1">
               <span class="line"><input class="num" id="lPeople" type="number" inputmode="numeric" value="5" min="1" max="100" step="1" data-px="14" aria-label="People in the meeting"> people</span>
-              <span class="line">at <span class="rate-currency">€</span><input class="num" id="lRate" type="number" inputmode="decimal" value="35" min="1" max="1000" step="5" data-px="12" aria-label="Average hourly rate per person"> an hour each</span>
+              <span class="line"><span class="nw">at <span class="rate-currency">€</span><input class="num" id="lRate" type="number" inputmode="decimal" value="35" min="1" max="1000" step="5" data-px="12" aria-label="Average hourly rate per person"></span> <span class="nw">an hour each</span></span>
             </p>
-            <p class="hint">Drag a number sideways, or tap it to type.</p>
+            <p class="hint">Use the arrows, drag a number sideways, or tap it to type.</p>
             <div class="scale" id="lSetupScale" data-caption="Heat for one hour of this meeting"></div>
             <div class="presets" role="group" aria-labelledby="lPresetsLabel">
               <span class="presets-label" id="lPresetsLabel">Try</span>
@@ -412,6 +429,24 @@
     function clampInput(i){var v=parseFloat(i.value),mn=parseFloat(i.min),mx=parseFloat(i.max);if(isNaN(v))return;if(v<mn)i.value=mn;else if(v>mx)i.value=mx}
     document.querySelectorAll(".num").forEach(function(i){
       sizeInput(i);
+      function bump(){i.classList.add("bump");setTimeout(function(){i.classList.remove("bump")},120)}
+      // Arrow buttons either side, for people who would not think to drag. They repeat while held.
+      // The input stays the control for keyboards and screen readers (arrow keys, typing), so the buttons are pointer-only.
+      var wrap=document.createElement("span");wrap.className="stepper";i.parentNode.insertBefore(wrap,i);
+      function mk(dir){var b=document.createElement("button");b.type="button";b.className="step "+(dir<0?"dec":"inc");b.tabIndex=-1;b.setAttribute("aria-hidden","true");b.innerHTML='<svg viewBox="0 0 10 16"><path d="'+(dir<0?"M7.5 2.5 2.5 8l5 5.5":"M2.5 2.5 7.5 8l-5 5.5")+'"/></svg>';return b}
+      var dec=mk(-1),inc=mk(1);wrap.appendChild(dec);wrap.appendChild(i);wrap.appendChild(inc);
+      function lim(){var v=parseFloat(i.value);dec.classList.toggle("limit",v<=parseFloat(i.min));inc.classList.toggle("limit",v>=parseFloat(i.max))}
+      // Steps snap to the field's step: 37 goes up to 40 and down to 35
+      function nudge(dir){var st=parseFloat(i.step)||1,mn=parseFloat(i.min),mx=parseFloat(i.max),v=parseFloat(i.value);if(isNaN(v))v=mn;
+        var n=dir>0?Math.floor(v/st)*st+st:Math.ceil(v/st)*st-st;n=Math.min(Math.max(n,mn),mx);
+        if(n===v){lim();return false}i.value=n;bump();i.dispatchEvent(new Event("input",{bubbles:true}));return true}
+      [dec,inc].forEach(function(b,k){var dir=k?1:-1,t=null,n=0;
+        function stop(){clearTimeout(t);t=null}
+        b.addEventListener("pointerdown",function(e){if(e.button!==0)return;e.preventDefault();stop();n=0;if(!nudge(dir))return;
+          (function rep(){t=setTimeout(function(){if(nudge(dir)){n++;rep()}},n?Math.max(40,110-n*6):420)})()});
+        ["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,stop)});
+      });
+      wrap.addEventListener("pointerenter",lim);lim();
       var id=null,x0=0,v0=0,scrub=false;
       i.addEventListener("pointerdown",function(e){if(e.button!==0)return;id=e.pointerId;x0=e.clientX;v0=parseFloat(i.value)||0;scrub=false});
       i.addEventListener("pointermove",function(e){
@@ -420,13 +455,16 @@
         if(!scrub)return;e.preventDefault();
         var step=parseFloat(i.step)||1,v=v0+Math.round(dx/parseFloat(i.dataset.px))*step;
         v=Math.min(Math.max(v,parseFloat(i.min)),parseFloat(i.max));
-        if(String(v)!==i.value){i.value=v;i.classList.add("bump");setTimeout(function(){i.classList.remove("bump")},120);i.dispatchEvent(new Event("input",{bubbles:true}))}
+        if(String(v)!==i.value){i.value=v;bump();i.dispatchEvent(new Event("input",{bubbles:true}))}
       });
       function end(e){if(id!==e.pointerId)return;id=null;if(scrub){document.body.classList.remove("scrubbing");var s=window.getSelection&&window.getSelection();if(s)s.removeAllRanges()}scrub=false}
       i.addEventListener("pointerup",end);i.addEventListener("pointercancel",end);
-      i.addEventListener("input",function(){sizeInput(i)});
+      i.addEventListener("input",function(){sizeInput(i);lim()});
       i.addEventListener("change",function(){clampInput(i);sizeInput(i);i.dispatchEvent(new Event("input",{bubbles:true}))});
     });
+
+    // The arrows on the first screen give one small wave shortly after load
+    if(!reduceMotion.matches)setTimeout(function(){document.querySelectorAll("#quickAsk .stepper").forEach(function(st,k){setTimeout(function(){st.classList.add("wave");setTimeout(function(){st.classList.remove("wave")},1000)},k*170)})},1100);
 
     // Quick setup
     var qD={p:5,r:35,d:30,cost:0},qAnim=0;
