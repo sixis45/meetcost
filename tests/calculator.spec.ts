@@ -103,6 +103,32 @@ test.describe('behaviour', { tag: '@desktop' }, () => {
       expect(copied).toContain('6 people × $40/hr');
       expect(copied).toContain('$240.00');
 
+      // "Share it on your socials" opens a menu of places to post, with the result in the text.
+      const share = calc.locator('#shareQuick');
+      const menu = calc.locator('#shareQuickMenu');
+      await expect(share).toHaveAttribute('aria-expanded', 'false');
+      await share.click();
+      await expect(menu).toBeVisible();
+      await expect(share).toHaveAttribute('aria-expanded', 'true');
+      await expect(menu.locator('[data-net="linkedin"]'), 'focus moves into the menu').toBeFocused();
+      await expect(menu.locator('.share-text')).toHaveText("This meeting costs $240.00: 6 people × $40/hr × 60 min. If it happens weekly, that's $11,520 a year. What do yours cost?");
+      await expect(menu.locator('[data-net="linkedin"]')).toHaveAttribute('href', 'https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmeetcost.co%2F');
+      await expect(menu.locator('[data-net="x"]')).toHaveAttribute('href', /^https:\/\/twitter\.com\/intent\/tweet\?text=This%20meeting%20costs%20%24240\.00.*&url=https%3A%2F%2Fmeetcost\.co%2F$/);
+      await expect(menu.locator('[data-net="whatsapp"]')).toHaveAttribute('href', /^https:\/\/wa\.me\/\?text=This%20meeting%20costs%20%24240\.00.*https%3A%2F%2Fmeetcost\.co%2F$/);
+      await expect(menu.locator('[data-net="facebook"]')).toHaveAttribute('href', 'https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmeetcost.co%2F');
+      await expect(menu.locator('[data-net="email"]')).toHaveAttribute('href', /^mailto:\?subject=This%20meeting%20costs%20%24240\.00&body=/);
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeHidden();
+      await expect(share, 'Escape returns focus to the button').toBeFocused();
+      await share.click();
+      await calc.locator('#qCost').click();
+      await expect(menu, 'clicking elsewhere closes the menu').toBeHidden();
+      await share.click();
+      await menu.locator('[data-net="copy"]').click();
+      await expect(calc.locator('#toast')).toHaveText('Link copied');
+      expect(await calcFrame(page).evaluate(() => navigator.clipboard.readText())).toBe('https://meetcost.co/');
+      await expect(menu).toBeHidden();
+
       // A big meeting hits Meltdown.
       await calc.locator('#resetQuick').click();
       await expect(calc.locator('#quickSetup')).toBeVisible();
@@ -152,7 +178,10 @@ test.describe('behaviour', { tag: '@desktop' }, () => {
     await calc.locator('#stopBtn').click();
     await expect(calc.locator('#liveBadgeText')).toHaveText('Meeting ended');
     await expect(calc.locator('#tabQuick')).toBeEnabled();
+    await calc.locator('#shareLive').click();
+    await expect(calc.locator('#shareLiveMenu .share-text')).toHaveText(/^Our meeting just cost \$720\.\d\d: 12 people, 40 minutes\. What do yours cost\?$/);
     await calc.locator('#resetLive').click();
+    await expect(calc.locator('#shareLiveMenu'), 'starting over closes the menu').toBeHidden();
     await expect(calc.locator('#liveSetup')).toBeVisible();
 
     expect(errors, 'JavaScript errors').toEqual([]);
@@ -201,6 +230,10 @@ test('calculator views fit and pass accessibility checks', async ({ page, errors
     ['quick result', async () => {
       await page.locator('#quickSetup .go').click();
       await expect(page.locator('#qCost')).toHaveText('€87.50');
+    }],
+    ['share menu open', async () => {
+      await page.locator('#shareQuick').click();
+      await expect(page.locator('#shareQuickMenu')).toBeVisible();
     }],
     ['largest result', async () => {
       await page.locator('#resetQuick').click();
