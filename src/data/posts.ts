@@ -1,0 +1,33 @@
+// Every article on the blog, in the order the blog index lists them. Also used for the share images.
+export interface Post {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  readTime: string;
+  tag: string;
+}
+
+export const posts: Post[] = [
+  { slug: 'how-much-do-meetings-cost', title: 'How Much Do Meetings Really Cost?', description: 'The average company wastes $25,000+ per employee per year on meetings.', date: '2026-02-14', readTime: '5 min', tag: 'Data' },
+  { slug: 'one-on-one-meeting-cost', title: 'The Real Cost of One-on-One Meetings', description: "One-on-ones are the priciest meeting per person — and cutting them backfires.", date: '2026-02-19', readTime: '5 min', tag: 'Analysis' },
+  { slug: 'meeting-cost-by-industry', title: 'Meeting Costs by Industry', description: 'A 1-hour meeting in finance costs 2x what it costs in education.', date: '2026-02-18', readTime: '6 min', tag: 'Data' },
+  { slug: 'meeting-roi', title: 'Meeting ROI: Was It Worth the Money?', description: 'Every meeting has a cost. Very few teams measure the return.', date: '2026-02-17', readTime: '5 min', tag: 'Framework' },
+  { slug: 'manager-meeting-cost', title: 'Managers Spend 35h/Week in Meetings', description: 'The salary cost of manager meeting time is staggering and invisible.', date: '2026-02-16', readTime: '5 min', tag: 'Data' },
+  { slug: 'meeting-agenda-template', title: 'The Agenda That Saves Money', description: 'Meetings with agendas run 30-40% shorter. Here is the format.', date: '2026-02-15', readTime: '5 min', tag: 'Template' },
+  { slug: 'meeting-cost-per-minute', title: 'Your Meeting Burns $8/Minute', description: 'Total cost feels abstract. Per-minute cost changes behavior.', date: '2026-02-14', readTime: '4 min', tag: 'Psychology' },
+  { slug: 'how-to-run-shorter-meetings', title: 'How to Run 25-Minute Meetings', description: 'The 30-minute default is arbitrary. 25 minutes accomplishes more.', date: '2026-02-13', readTime: '4 min', tag: 'Playbook' },
+  { slug: 'all-hands-meeting-cost', title: 'The All-Hands: Most Expensive Hour', description: 'A 200-person all-hands costs $10,000/hour. Is yours worth it?', date: '2026-02-12', readTime: '5 min', tag: 'Analysis' },
+  { slug: 'meeting-culture-audit', title: 'Audit Your Meeting Culture in One Week', description: 'Go from too many meetings to exact numbers and fixes.', date: '2026-02-11', readTime: '6 min', tag: 'Guide' },
+  { slug: 'meetings-vs-async-tools', title: 'Meetings vs. Async Tools: ROI Compared', description: 'A $150 meeting vs a $15 Slack thread. The math is not close.', date: '2026-02-10', readTime: '5 min', tag: 'Comparison' },
+  { slug: 'meeting-cost-by-company-size', title: 'Meeting Cost by Company Size', description: 'From 5-person startups to 10,000-person enterprises — with exact calculations.', date: '2026-02-13', readTime: '6 min', tag: 'Analysis' },
+  { slug: 'could-this-meeting-have-been-an-email', title: 'Could This Have Been an Email?', description: 'A decision framework for when meetings are necessary vs. burning money.', date: '2026-02-12', readTime: '4 min', tag: 'Framework' },
+  { slug: 'reduce-meeting-costs', title: 'Cut Meeting Costs by 40%', description: '7 practical strategies to reduce meeting bloat this quarter.', date: '2026-02-11', readTime: '5 min', tag: 'Strategy' },
+  { slug: 'standup-meeting-cost', title: 'Your Daily Standup Cost Per Year', description: '15 minutes × 240 days. The number gets uncomfortable fast.', date: '2026-02-10', readTime: '4 min', tag: 'Calculator' },
+  { slug: 'fully-loaded-employee-cost', title: 'Fully Loaded Employee Cost', description: 'Your employees cost 1.25-1.4× their base salary. Here is the true rate.', date: '2026-02-09', readTime: '5 min', tag: 'Guide' },
+  { slug: 'time-spent-in-meetings-statistics', title: 'Meeting Statistics 2026', description: 'How much time does the average worker spend in meetings? Key data.', date: '2026-02-08', readTime: '5 min', tag: 'Data' },
+  { slug: 'meeting-free-days', title: 'Meeting-Free Days Work', description: 'Companies with no-meeting days report 25-35% productivity gains.', date: '2026-02-07', readTime: '5 min', tag: 'Strategy' },
+  { slug: 'context-switching-cost-meetings', title: 'The Context Switching Tax', description: 'A 30-minute meeting costs nearly double when you add refocus time.', date: '2026-02-06', readTime: '4 min', tag: 'Research' },
+  { slug: 'cancel-recurring-meetings', title: 'Cancel Recurring Meetings', description: 'How to identify and justify cutting meetings — with data that works.', date: '2026-02-05', readTime: '4 min', tag: 'Playbook' },
+  { slug: 'zoom-meeting-cost', title: 'The True Cost of Zoom Meetings', description: 'The salary cost dwarfs your Zoom subscription by 100×.', date: '2026-02-04', readTime: '4 min', tag: 'Analysis' },
+];
