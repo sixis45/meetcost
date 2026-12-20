@@ -8,10 +8,11 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   type?: string;
+  noindex?: boolean;
 }
 
 const fallbackOg = ogFor('default');
-const { title, description, canonical, ogImage = fallbackOg.image, ogImageAlt = fallbackOg.alt, type = 'website' } = Astro.props;
+const { title, description, canonical, ogImage = fallbackOg.image, ogImageAlt = fallbackOg.alt, type = 'website', noindex = false } = Astro.props;
 const siteUrl = 'https://meetcost.co';
 const fullCanonical = canonical ? `${siteUrl}${canonical}` : Astro.url.href;
 ---
@@ -23,6 +24,7 @@ const fullCanonical = canonical ? `${siteUrl}${canonical}` : Astro.url.href;
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={fullCanonical}>
+  {noindex && <meta name="robots" content="noindex">}
 
   <!-- Open Graph -->
   <meta property="og:type" content={type}>

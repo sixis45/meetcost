@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base
+  title="Page not found — MeetCost"
+  description="This page does not exist on MeetCost. Go back to the meeting cost calculator or read the blog."
+  canonical="/404"
+  noindex
+>
+  <Nav />
+  <main class="not-found">
+    <h1 class="page-title">Page not found</h1>
+    <p class="deck">This page doesn't exist, or it has moved. The calculator is still one click away.</p>
+    <p class="actions">
+      <a class="pill-btn" href="/">Open the calculator</a>
+      <a class="text-link" href="/blog/">Read the blog</a>
+    </p>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .not-found{max-width:680px;margin:0 auto;padding:72px 24px 64px;position:relative;z-index:1}
+  .page-title{margin-bottom:16px;color:var(--text)}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+  .text-link{font-size:17px;text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:560px){.not-found{padding:48px 20px 48px}}
+</style>

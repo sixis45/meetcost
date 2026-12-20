@@ -11,6 +11,7 @@ const PAGES = [
   '/blog/how-much-do-meetings-cost/',
   '/blog/meeting-cost-by-company-size/',
   '/privacy/',
+  '/404.html',
 ];
 
 for (const path of PAGES) {
