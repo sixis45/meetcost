@@ -6,7 +6,11 @@ One post a day, written by Claude, checked and published automatically. The owne
 ## Rules (all of them, every time)
 
 1. **Exactly one post per run**, dated today, even if another post already has today's date. Take the first `todo` topic in `docs/blog-topics.md`. Skip a topic an existing post already
-   answers (check `src/data/posts.ts` and the post files) and mark it `skipped: <reason>`.
+   answers and mark it `skipped: <reason>`. **Overlap check, every time:** read the title and `<h2>` headings of every
+   post in `src/pages/blog/`, and look at the `pages` list from `opportunities`: if an existing post already covers the
+   main question or already gets impressions for the topic's main search, don't write a new post (two posts on one
+   question compete with each other in Google). Skip it, or write it only for the part no post covers, and link
+   both ways.
 2. **Research first** with the SitePilot research tool (`https://analytics.matejdoljak.com/api/research/…`,
    guide in `docs/research-api.md`; the key is added automatically by the network proxy, so use plain curl): `topic` for what people search, `opportunities` for
    MeetCost's own searches. Use the questions people type as headings and in a "Common questions" section.
