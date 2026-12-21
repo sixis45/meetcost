@@ -14,6 +14,9 @@ One post a day, written by Claude, checked and published automatically. The owne
    reports or by the original page, and listed under "Sources" with a link. If a number can't be confirmed, leave it out.
    Our own worked examples are fine when clearly labelled (use the calculator's default of $50 an hour).
    Opinions and rules of thumb must be marked as ours.
+   **Before publishing, check every number on its own:** search for that exact figure and note where it was confirmed.
+   List each number with the confirming source in the commit message. A figure you can't confirm this way gets removed,
+   even if it sounds right or appears on another blog.
 4. **Useful, not filler.** 900–1,400 words. Answer the question in the first paragraph. Plain English, short paragraphs,
    no "in today's fast-paced world". Link 2–4 related MeetCost posts and the calculator (`/`). Add one link from an
    older related post to the new one.
