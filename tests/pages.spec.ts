@@ -10,6 +10,8 @@ const PAGES = [
   '/blog/',
   '/blog/how-much-do-meetings-cost/',
   '/blog/meeting-cost-by-company-size/',
+  '/blog/how-long-should-a-meeting-be/',
+  '/blog/how-many-hours-of-meetings-is-normal/',
   '/privacy/',
   '/404.html',
 ];

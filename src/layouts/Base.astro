@@ -118,6 +118,25 @@ const fullCanonical = canonical ? `${siteUrl}${canonical}` : Astro.url.href;
     .prose ul,.prose ol{margin:0 0 22px 22px}
     .prose li{margin-bottom:8px;padding-left:4px}
     .prose li::marker{color:var(--accent)}
+    /* Tables in articles scroll sideways on narrow phones instead of widening the page */
+    .prose .table-wrap{overflow-x:auto;margin:28px 0 30px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--border)}
+    .prose table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+    .prose caption{text-align:left;padding:14px 18px 0;color:var(--text-dim);font-size:15px}
+    .prose th,.prose td{padding:12px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+    .prose thead th{color:var(--text);font-weight:600;white-space:nowrap}
+    .prose tbody tr:last-child td,.prose tbody tr:last-child th{border-bottom:0}
+    .prose tbody th{color:var(--text);font-weight:600}
+    .prose .sources{font-size:15px;color:var(--text-dim)}
+    /* On phones, tables marked .stack turn each row into a small card with its own labels */
+    @media(max-width:560px){
+      .prose table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .prose table.stack tr{display:block;padding:14px 18px;border-bottom:1px solid var(--rule)}
+      .prose table.stack tbody tr:last-child{border-bottom:0}
+      .prose table.stack th,.prose table.stack td{display:block;padding:0;border:0}
+      .prose table.stack tbody th{margin-bottom:6px}
+      .prose table.stack td{margin-top:4px}
+      .prose table.stack td::before{content:attr(data-label) ": ";color:var(--text-dim)}
+    }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
   </style>
 

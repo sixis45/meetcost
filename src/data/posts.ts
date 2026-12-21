@@ -9,6 +9,9 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  { slug: 'how-many-hours-of-meetings-is-normal', title: 'How Many Hours of Meetings Is Normal?', description: 'What studies measured for workers, managers and executives — and when it is too much.', date: '2026-12-21', readTime: '6 min', tag: 'Data' },
+  { slug: 'shopify-meeting-cost-calculator', title: "Shopify's Meeting Cost Calculator", description: 'Shopify deleted recurring meetings, then priced every invite. What it teaches.', date: '2026-12-20', readTime: '6 min', tag: 'Case study' },
+  { slug: 'how-long-should-a-meeting-be', title: 'How Long Should a Meeting Be?', description: 'Lengths by meeting type, and why 25 and 50 minutes beat 30 and 60.', date: '2026-12-19', readTime: '6 min', tag: 'Guide' },
   { slug: 'how-much-do-meetings-cost', title: 'How Much Do Meetings Really Cost?', description: 'The average company wastes $25,000+ per employee per year on meetings.', date: '2026-02-14', readTime: '5 min', tag: 'Data' },
   { slug: 'one-on-one-meeting-cost', title: 'The Real Cost of One-on-One Meetings', description: "One-on-ones are the priciest meeting per person — and cutting them backfires.", date: '2026-02-19', readTime: '5 min', tag: 'Analysis' },
   { slug: 'meeting-cost-by-industry', title: 'Meeting Costs by Industry', description: 'A 1-hour meeting in finance costs 2x what it costs in education.', date: '2026-02-18', readTime: '6 min', tag: 'Data' },
