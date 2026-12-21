@@ -3,15 +3,15 @@ import BlogPost from '../../layouts/BlogPost.astro';
 ---
 <BlogPost
   title="The True Cost of Zoom Meetings: It's Not Just the Subscription"
-  description="Zoom costs $13-22/month per user. But the salary cost of time spent in Zoom meetings dwarfs the software bill by 100×."
+  description="A video plan costs a few dollars per user a month. The salary cost of the time spent in those calls is hundreds of times more."
   date="2026-02-04"
   readTime="4 min"
   canonical="/blog/zoom-meeting-cost"
 >
 
 <p>
-  Companies carefully evaluate whether to pay $13 or $22 per month for Zoom licenses. Meanwhile,
-  they spend <strong>100-500× that amount</strong> on the salary cost of the people sitting in those
+  Companies weigh up which video plan to pay for, per user, per month. Meanwhile, they spend
+  <strong>hundreds of times that amount</strong> on the salary cost of the people sitting in those
   Zoom calls — without a second thought. The software is a rounding error. The human time is where
   the real money goes.
 </p>
@@ -19,7 +19,8 @@ import BlogPost from '../../layouts/BlogPost.astro';
 <h2>Software Cost vs. People Cost</h2>
 
 <p>
-  A Zoom Pro license costs roughly $13/month per user. For a 50-person company, that's $7,800/year.
+  Take a video plan at $13 a month per user as an example (check Zoom's current pricing for your
+  plan). For a 50-person company, that's $7,800 a year.
   Now consider the meeting time: if the average employee spends 12 hours per week on Zoom calls
   at a fully loaded cost of $50/hour, that's $600/week per person, or <strong>$1.44 million per
   year</strong> across the company. The Zoom license is 0.5% of the actual meeting cost.
@@ -47,27 +48,27 @@ import BlogPost from '../../layouts/BlogPost.astro';
 </p>
 
 <p>
-  Research on remote and hybrid work patterns has found that the number of meetings per person
-  increased significantly after the shift to remote work. Meetings got shorter on average, but
-  their frequency more than compensated. The net result: people spend as much or more time in
-  meetings than before, spread across a larger number of shorter calls.
+  The data shows it. Microsoft's 2022 Work Trend Index found that, compared with early 2020, the
+  average Teams user's weekly time in meetings had risen <strong>252%</strong> and their number of
+  weekly meetings <strong>153%</strong>.
 </p>
 
 <h2>Zoom Fatigue Has a Dollar Value</h2>
 
 <p>
-  "Zoom fatigue" isn't just a feeling — research from Stanford and other institutions has documented
-  the cognitive toll of video calls. The constant self-view, the reduced nonverbal cues, the
-  processing overhead of multiple faces on a grid — all of it adds cognitive load that doesn't
-  exist in person or on a phone call.
+  "Zoom fatigue" has been studied. Stanford professor Jeremy Bailenson set out four likely causes in
+  2021: constant close-up eye contact, seeing yourself all the time, being stuck in one spot, and the
+  extra effort of reading and sending nonverbal cues on video. His paper is a theoretical argument
+  rather than an experiment. But a field experiment published in the Journal of Applied Psychology
+  the same year found that having the camera on made people more tired, and that tiredness lowered
+  how much they spoke up and engaged in meetings. The effect was stronger for women and newer
+  employees.
 </p>
 
 <p>
-  This fatigue translates to reduced productivity after video meetings compared to after in-person
-  meetings or phone calls. If video meetings increase the effective context-switching recovery time
-  by even 5 minutes per meeting, that's a meaningful cost across an organization. For a 50-person
-  company with 200 meetings per week, an extra 5 minutes of recovery per meeting is
-  <strong>867 additional hours per year</strong> of reduced productivity.
+  To put a rough number on it: suppose video calls cost each person an extra 5 minutes of recovery
+  per meeting. In a 50-person company where everyone has 4 video meetings a week, that's 200 × 5
+  minutes, or about <strong>800 hours a year</strong> over 48 weeks.
 </p>
 
 <h2>Practical Fixes</h2>
@@ -75,7 +76,8 @@ import BlogPost from '../../layouts/BlogPost.astro';
 <p>
   <strong>Default to cameras off</strong> for status updates and routine syncs. Camera-on is
   valuable for relationship building and sensitive discussions, but it's unnecessary for reviewing
-  a dashboard or hearing a project update. Camera-off meetings report less fatigue.
+  a dashboard or hearing a project update. In the camera study above, days with the
+  camera off were less tiring.
 </p>
 
 <p>
@@ -86,8 +88,7 @@ import BlogPost from '../../layouts/BlogPost.astro';
 <p>
   <strong>Replace recurring video meetings with async video.</strong> Tools like Loom let someone
   record a 5-minute update that the team watches at their own pace. It replaces a 30-minute
-  synchronous meeting with 5 minutes of asynchronous consumption — and people retain more
-  information because they can pause and replay.
+  synchronous meeting with 5 minutes of watching, and people can pause and replay.
 </p>
 
 <p>
@@ -95,5 +96,12 @@ import BlogPost from '../../layouts/BlogPost.astro';
   <a href="/">meeting cost calculator</a>. Compare it to your Zoom subscription. The ratio will
   make it very clear where to focus your optimization efforts.
 </p>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>Microsoft, <a href="https://blogs.microsoft.com/blog/2022/03/16/great-expectations-a-roadmap-for-making-hybrid-work-work/" rel="noopener">Work Trend Index 2022</a></li>
+  <li>Jeremy Bailenson, "Nonverbal overload: A theoretical argument for the causes of Zoom fatigue", Technology, Mind, and Behavior, 2021, summarised by <a href="https://news.stanford.edu/stories/2021/02/four-causes-zoom-fatigue-solutions" rel="noopener">Stanford News</a></li>
+  <li>Kristen Shockley and colleagues, "The fatiguing effects of camera use in virtual meetings", Journal of Applied Psychology, 2021, reported by <a href="https://news.uga.edu/cameras-not-meetings-cause-zoom-fatigue/" rel="noopener">UGA Today</a> and <a href="https://www.shrm.org/topics-tools/news/study-camera-use-virtual-meetings-leads-to-fatigue-disengagement" rel="noopener">SHRM</a></li>
+</ul>
 
 </BlogPost>

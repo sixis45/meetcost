@@ -24,43 +24,44 @@ import BlogPost from '../../layouts/BlogPost.astro';
 
 <p>
   Here's what it looks like in practice. An employee earning $80,000 per year has a fully-loaded hourly
-  cost of roughly $50/hour (including benefits, overhead, and taxes — typically 1.25-1.4× base salary).
+  cost of roughly $50/hour (including benefits and taxes; MIT's Joseph Hadzima puts the total at
+  1.25 to 1.4 times base salary).
   Put 6 of those employees in a room for 1 hour and the meeting costs <strong>$300</strong>. Do that
   twice a week and you're spending <strong>$28,800 per year</strong> on a single recurring meeting.
 </p>
 
 <div class="stat-callout">
-  <span class="stat-number">$25,000+</span>
-  <span class="stat-label">Estimated cost per employee per year spent in meetings</span>
+  <span class="stat-number">$25,000</span>
+  <span class="stat-label">Estimated yearly cost per employee of meetings they considered unnecessary (Rogelberg and Otter.ai, 2022)</span>
 </div>
 
 <h2>Where the Money Actually Goes</h2>
 
 <p>
-  Research from various workplace studies consistently finds that the average professional spends
-  between 25% and 35% of their working hours in meetings. For managers, it's often 50% or more. Senior
-  executives can spend up to 70% of their time in meetings.
+  In a 2022 survey of 632 employees led by Steven Rogelberg with Otter.ai, people reported about
+  <strong>18 hours a week</strong> in meetings, and judged roughly 6 of those hours unnecessary. Senior
+  executives spend nearly <strong>23 hours a week</strong> in meetings, according to research published
+  in Harvard Business Review in 2017.
 </p>
 
 <p>
-  That means for a mid-level employee earning $80,000, roughly <strong>$20,000-$28,000 of their annual
-  salary</strong> goes to sitting in meetings. For a VP earning $200,000, it could be $100,000+
-  worth of time — and that's before counting the opportunity cost of what they could have been doing instead.
+  At 18 hours of a 40-hour week, an employee earning $80,000 spends about <strong>$36,000 of their
+  annual salary</strong> in meetings. For a VP earning $200,000 at 23 hours a week, it's about
+  <strong>$115,000</strong>. That's before counting the work they could have been doing instead.
 </p>
 
 <h2>The Hidden Multiplier: Context Switching</h2>
 
 <p>
-  The salary math is just the direct cost. Research on attention and productivity suggests that
-  it takes an average of <strong>23 minutes to fully refocus</strong> after an interruption. Every
+  The salary math is just the direct cost. In Gloria Mark's research at UC Irvine, people took on
+  average <strong>about 23 minutes</strong> to get back to a task after an interruption. Every
   meeting fragments someone's day, and those fragments have their own cost.
 </p>
 
 <p>
   A 30-minute meeting in the middle of a focused work block doesn't cost 30 minutes — it costs
-  closer to 60-75 minutes when you account for preparation, context switching, and recovery time.
-  This is why many engineers and designers report that a day with 3 scattered meetings feels like
-  a day where they got nothing done.
+  closer to 60-75 minutes when you add preparation and getting back into the work (our estimate).
+  That's why a day with three scattered meetings can feel like a day with nothing done.
 </p>
 
 <h2>Meeting Cost at Scale</h2>
@@ -73,13 +74,12 @@ import BlogPost from '../../layouts/BlogPost.astro';
   <li><strong>Daily standup, 10 people, 15 min:</strong> ~$26,400/year</li>
   <li><strong>Weekly team sync, 8 people, 1 hour:</strong> ~$16,900/year</li>
   <li><strong>Monthly all-hands, 100 people, 1 hour:</strong> ~$52,800/year</li>
-  <li><strong>Weekly 1-on-1s across org, ~50 meetings, 30 min each:</strong> ~$112,200/year</li>
+  <li><strong>Weekly 1-on-1s across org, ~50 meetings, 30 min each:</strong> ~$105,600/year</li>
 </ul>
 
 <p>
   That's over <strong>$200,000 per year</strong> on just four types of recurring meetings. Most companies
-  have dozens more. When organizations actually audit their meeting costs, the total typically comes to
-  15-25% of total payroll — often the largest hidden line item in the budget.
+  have dozens more, and none of it shows up as a line in the budget.
 </p>
 
 <h2>What To Do About It</h2>
@@ -94,7 +94,8 @@ import BlogPost from '../../layouts/BlogPost.astro';
 <p>
   Start by calculating the cost of your top 5 recurring meetings using our
   <a href="/">meeting cost calculator</a>. The numbers alone usually trigger the right conversations.
-  Most teams find they can cut 20-30% of meeting time without losing anything meaningful.
+  In the 2022 survey, people judged about a third of their meeting time unnecessary, so there's
+  usually plenty to cut.
 </p>
 
 <h2>The Bottom Line</h2>
@@ -105,5 +106,13 @@ import BlogPost from '../../layouts/BlogPost.astro';
   can't make that call if you don't know the price. <a href="/">Calculate your meeting costs now</a>
   and see where the money is going.
 </p>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>Steven Rogelberg and Otter.ai, survey of 632 employees, 2022, as reported by <a href="https://fortune.com/2022/09/27/are-business-meetings-useless-survey-remote-work-burnout-zoom/" rel="noopener">Fortune</a> and <a href="https://www.inc.com/ali-donaldson/otterai-meetings-productivity.html" rel="noopener">Inc.</a></li>
+  <li>Leslie Perlow, Constance Noonan Hadley and Eunice Eun, "Stop the Meeting Madness", <a href="https://hbr.org/2017/07/stop-the-meeting-madness" rel="noopener">Harvard Business Review</a>, 2017</li>
+  <li>Joseph Hadzima, <a href="https://nutsandbolts.mit.edu/BBJ/EmployeeCost.php" rel="noopener">How much does an employee cost?</a>, MIT</li>
+  <li>Gloria Mark, UC Irvine, interviewed by <a href="https://news.gallup.com/businessjournal/23146/too-many-interruptions-work.aspx" rel="noopener">Gallup Business Journal</a></li>
+</ul>
 
 </BlogPost>
