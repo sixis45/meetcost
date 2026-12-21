@@ -9,6 +9,7 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  { slug: 'too-many-meetings-at-work', title: 'Too Many Meetings at Work?', description: 'Measure your week, decline politely, protect focus time and make the cost visible.', date: '2026-12-21', readTime: '6 min', tag: 'Guide' },
   { slug: 'how-many-hours-of-meetings-is-normal', title: 'How Many Hours of Meetings Is Normal?', description: 'What studies measured for workers, managers and executives — and when it is too much.', date: '2026-12-21', readTime: '6 min', tag: 'Data' },
   { slug: 'shopify-meeting-cost-calculator', title: "Shopify's Meeting Cost Calculator", description: 'Shopify deleted recurring meetings, then priced every invite. What it teaches.', date: '2026-12-20', readTime: '6 min', tag: 'Case study' },
   { slug: 'how-long-should-a-meeting-be', title: 'How Long Should a Meeting Be?', description: 'Lengths by meeting type, and why 25 and 50 minutes beat 30 and 60.', date: '2026-12-19', readTime: '6 min', tag: 'Guide' },

@@ -10,7 +10,7 @@ Do not write a topic that an existing post already answers. Check `src/data/post
 | 1 | done 2026-12-21 | How many hours of meetings per week is normal? | how-many-hours-of-meetings-is-normal | "how many hours of meetings per week is normal", Bing: "how much time should managers allow…" |
 | 2 | done 2026-12-20 | Shopify's meeting cost calculator | shopify-meeting-cost-calculator | "shopify meeting cost calculator", "shopify meeting purge" |
 | 3 | done 2026-12-19 | How long should a meeting be? | how-long-should-a-meeting-be | "how long should a meeting be", "how long should staff meetings be", Google: "how long do most work meetings last?" |
-| 4 | todo | Too many meetings at work: how to deal with it | too-many-meetings-at-work | "too many meetings at work", "how to deal with too many meetings at work", "too many meetings no time to work" |
+| 4 | done 2026-12-21 | Too many meetings at work: how to deal with it | too-many-meetings-at-work | "too many meetings at work", "how to deal with too many meetings at work", "too many meetings no time to work" |
 | 5 | todo | How much do AI meeting note takers cost per user? | ai-meeting-notes-cost | Google (pos 9): "how much do enterprise meeting agents cost per user annually", "meeting notes ai" |
 | 6 | todo | How to decline a meeting politely (with templates) | how-to-decline-a-meeting | "how to decline meetings", "decline meeting politely", "decline meeting due to conflict" |
 | 7 | todo | One-on-one meeting agenda for managers | one-on-one-meeting-agenda | "one on one meeting agenda", "one on one meeting template for managers" |
