@@ -5,10 +5,10 @@ One post a day, written by Claude, checked and published automatically. The owne
 
 ## Rules (all of them, every time)
 
-1. **One post per run.** Take the first `todo` topic in `docs/blog-topics.md`. Skip a topic an existing post already
+1. **Exactly one post per run**, dated today, even if another post already has today's date. Take the first `todo` topic in `docs/blog-topics.md`. Skip a topic an existing post already
    answers (check `src/data/posts.ts` and the post files) and mark it `skipped: <reason>`.
 2. **Research first** with the SitePilot research tool (`https://analytics.matejdoljak.com/api/research/…`,
-   guide in the analytics repo at `docs/RESEARCH-API.md`): `topic` for what people search, `opportunities` for
+   guide in `docs/research-api.md`; the key is added automatically by the network proxy, so use plain curl): `topic` for what people search, `opportunities` for
    MeetCost's own searches. Use the questions people type as headings and in a "Common questions" section.
 3. **Never invent numbers.** Every statistic must come from a named source, confirmed by at least two independent
    reports or by the original page, and listed under "Sources" with a link. If a number can't be confirmed, leave it out.
