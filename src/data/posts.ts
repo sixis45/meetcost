@@ -9,6 +9,7 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  { slug: 'how-to-decline-a-meeting', title: 'How to Decline a Meeting Politely', description: 'Copy-ready decline messages, plus the steps in Outlook and Google Calendar.', date: '2026-12-23', readTime: '6 min', tag: 'Template' },
   { slug: 'ai-meeting-notes-cost', title: 'What AI Note Takers Cost per User', description: 'Otter, Fireflies, Fathom, Read AI, Notion, Copilot and Gemini prices, and when a seat pays off.', date: '2026-12-22', readTime: '6 min', tag: 'Pricing' },
   { slug: 'too-many-meetings-at-work', title: 'Too Many Meetings at Work?', description: 'Measure your week, decline politely, protect focus time and make the cost visible.', date: '2026-12-21', readTime: '6 min', tag: 'Guide' },
   { slug: 'how-many-hours-of-meetings-is-normal', title: 'How Many Hours of Meetings Is Normal?', description: 'What studies measured for workers, managers and executives — and when it is too much.', date: '2026-12-21', readTime: '6 min', tag: 'Data' },
