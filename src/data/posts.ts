@@ -9,6 +9,7 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  { slug: 'how-to-run-a-standup-meeting', title: 'How to Run a 15-Minute Stand-Up', description: 'A format that fits in 15 minutes, rules that keep it short, and daily vs weekly.', date: '2026-12-25', readTime: '6 min', tag: 'Playbook' },
   { slug: 'one-on-one-meeting-agenda', title: 'One-on-One Meeting Agenda', description: 'A 30-minute template for managers, questions beyond status, and how often to meet.', date: '2026-12-24', readTime: '6 min', tag: 'Template' },
   { slug: 'how-to-decline-a-meeting', title: 'How to Decline a Meeting Politely', description: 'Copy-ready decline messages, plus the steps in Outlook and Google Calendar.', date: '2026-12-23', readTime: '6 min', tag: 'Template' },
   { slug: 'ai-meeting-notes-cost', title: 'What AI Note Takers Cost per User', description: 'Otter, Fireflies, Fathom, Read AI, Notion, Copilot and Gemini prices, and when a seat pays off.', date: '2026-12-22', readTime: '6 min', tag: 'Pricing' },
