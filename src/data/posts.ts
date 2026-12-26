@@ -9,6 +9,7 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  { slug: 'salary-to-hourly-rate', title: 'Salary to Hourly Rate', description: 'What $50k, $60k, $80k and $100k a year are per hour, with the formula and hours by country.', date: '2026-12-26', readTime: '5 min', tag: 'Guide' },
   { slug: 'how-to-run-a-standup-meeting', title: 'How to Run a 15-Minute Stand-Up', description: 'A format that fits in 15 minutes, rules that keep it short, and daily vs weekly.', date: '2026-12-25', readTime: '6 min', tag: 'Playbook' },
   { slug: 'one-on-one-meeting-agenda', title: 'One-on-One Meeting Agenda', description: 'A 30-minute template for managers, questions beyond status, and how often to meet.', date: '2026-12-24', readTime: '6 min', tag: 'Template' },
   { slug: 'how-to-decline-a-meeting', title: 'How to Decline a Meeting Politely', description: 'Copy-ready decline messages, plus the steps in Outlook and Google Calendar.', date: '2026-12-23', readTime: '6 min', tag: 'Template' },
