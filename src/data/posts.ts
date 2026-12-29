@@ -9,6 +9,7 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  { slug: 'meeting-etiquette', title: 'Meeting Etiquette: 12 Rules', description: 'Rules for attendees before, during and after a meeting, plus virtual meeting etiquette.', date: '2026-12-29', readTime: '6 min', tag: 'Guide' },
   { slug: 'how-to-write-meeting-notes', title: 'How to Write Meeting Notes', description: 'What to capture, what to leave out, and templates for notes and formal minutes.', date: '2026-12-28', readTime: '6 min', tag: 'Template' },
   { slug: 'zoom-fatigue', title: 'Zoom Fatigue: What Research Says', description: 'The four causes, who it hits hardest, and the fixes that studies support.', date: '2026-12-27', readTime: '6 min', tag: 'Research' },
   { slug: 'salary-to-hourly-rate', title: 'Salary to Hourly Rate', description: 'What $50k, $60k, $80k and $100k a year are per hour, with the formula and hours by country.', date: '2026-12-26', readTime: '5 min', tag: 'Guide' },
