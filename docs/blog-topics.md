@@ -22,7 +22,7 @@ Do not write a topic that an existing post already answers. Check `src/data/post
 | 13 | done 2026-12-28 | How to write meeting notes people actually read (notes and minutes) | how-to-write-meeting-notes | "how to write meeting notes", "meeting notes template", "meeting notes format" |
 | 14 | done 2026-12-29 | Meeting etiquette rules for attendees (include virtual meetings) | meeting-etiquette | "meeting etiquette rules for attendees", "what is good meeting etiquette" |
 | 15 | skipped: merged into #14 (one etiquette post with a virtual section) | Virtual meeting etiquette | virtual-meeting-etiquette | "what is virtual meeting etiquette", "what is online meeting etiquette" |
-| 16 | todo | Kickoff meeting agenda: how to run a project kickoff | kickoff-meeting-agenda | "kickoff meeting agenda", "how to run a kickoff meeting", "kickoff meeting template" |
+| 16 | done 2026-12-30 | Kickoff meeting agenda: how to run a project kickoff | kickoff-meeting-agenda | "kickoff meeting agenda", "how to run a kickoff meeting", "kickoff meeting template" |
 | 17 | skipped: covered by meetings-vs-async-tools and reduce-meeting-costs | Status meetings vs written updates | status-meeting-vs-written-update | "status meeting agenda", "status meeting vs daily scrum" |
 | 18 | todo | Focus time in Outlook and Google Calendar | focus-time-calendar | "focus time outlook", "focus time google calendar", "focus time teams" |
 | 19 | skipped: covered by meeting-agenda-template | Team meeting agenda that fits in 30 minutes | team-meeting-agenda | "team meeting agenda", "team meeting ideas" |
