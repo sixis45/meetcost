@@ -24,7 +24,7 @@ Do not write a topic that an existing post already answers. Check `src/data/post
 | 15 | skipped: merged into #14 (one etiquette post with a virtual section) | Virtual meeting etiquette | virtual-meeting-etiquette | "what is virtual meeting etiquette", "what is online meeting etiquette" |
 | 16 | done 2026-12-30 | Kickoff meeting agenda: how to run a project kickoff | kickoff-meeting-agenda | "kickoff meeting agenda", "how to run a kickoff meeting", "kickoff meeting template" |
 | 17 | skipped: covered by meetings-vs-async-tools and reduce-meeting-costs | Status meetings vs written updates | status-meeting-vs-written-update | "status meeting agenda", "status meeting vs daily scrum" |
-| 18 | todo | Focus time in Outlook and Google Calendar | focus-time-calendar | "focus time outlook", "focus time google calendar", "focus time teams" |
+| 18 | done 2026-12-31 | Focus time in Outlook and Google Calendar | focus-time-calendar | "focus time outlook", "focus time google calendar", "focus time teams" |
 | 19 | skipped: covered by meeting-agenda-template | Team meeting agenda that fits in 30 minutes | team-meeting-agenda | "team meeting agenda", "team meeting ideas" |
 | 20 | skipped: merged into #7 (agenda and questions in one post) | One-on-one meeting questions that go beyond status | one-on-one-meeting-questions | "one on one meeting questions", "one on one meeting with manager" |
 | 21 | skipped: merged into #13 (notes and minutes in one post) | How to take meeting minutes (template) | meeting-minutes-template | "meeting minutes template", "how meeting minutes are written" |
