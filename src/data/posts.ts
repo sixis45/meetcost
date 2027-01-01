@@ -9,6 +9,7 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  { slug: 'employee-cost-to-revenue-ratio', title: 'Employee Cost to Revenue Ratio', description: 'The formula, what to include, a worked example and how to read the result.', date: '2027-01-01', readTime: '6 min', tag: 'Analysis' },
   { slug: 'focus-time-calendar', title: 'Focus Time in Outlook and Google', description: 'How to set up focus time in Google Calendar, Outlook and Teams, and keep it free.', date: '2026-12-31', readTime: '6 min', tag: 'Guide' },
   { slug: 'kickoff-meeting-agenda', title: 'Kickoff Meeting Agenda', description: 'A 60-minute project kickoff agenda, what to cover, and how to run it well.', date: '2026-12-30', readTime: '6 min', tag: 'Template' },
   { slug: 'meeting-etiquette', title: 'Meeting Etiquette: 12 Rules', description: 'Rules for attendees before, during and after a meeting, plus virtual meeting etiquette.', date: '2026-12-29', readTime: '6 min', tag: 'Guide' },

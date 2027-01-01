@@ -31,7 +31,7 @@ Do not write a topic that an existing post already answers. Check `src/data/post
 | 22 | skipped: covered by zoom-meeting-cost | Zoom vs Teams vs Google Meet pricing, and the cost that matters more | video-meeting-pricing | Google: "zoom pricing", "zoom meeting pricing", "how much do businesses spend on zoom?" |
 | 23 | skipped: covered by how-many-hours-of-meetings-is-normal | How much time engineers spend in meetings | engineers-time-in-meetings | Bing: "what percentage of the working day do most engineers spend in meetings" |
 | 24 | skipped: covered by meeting-cost-per-minute (live timer section) | Meeting cost timer: does a live ticker change behaviour? | meeting-cost-timer | "meeting cost timer", "meeting cost ticker", "meeting cost clock", "meeting cost calculator live" |
-| 25 | todo | Employee cost to revenue ratio | employee-cost-to-revenue-ratio | "employee cost to revenue ratio", "employee cost vs revenue" |
+| 25 | done 2027-01-01 | Employee cost to revenue ratio | employee-cost-to-revenue-ratio | "employee cost to revenue ratio", "employee cost vs revenue" |
 | 26 | skipped: too close to too-many-meetings-at-work | How to improve productivity at work by fixing meetings | improve-productivity-at-work | "how to improve productivity at work", "increase productivity at work" |
 | 27 | todo | Sprint planning meeting: agenda and length | sprint-planning-meeting | "how long should a sprint planning meeting be" |
 | 28 | skipped: same content as existing cost posts, only in pounds | Meeting cost calculator UK: what meetings cost in pounds | meeting-cost-uk | "meeting cost calculator uk", "salary per hour in uk" |
