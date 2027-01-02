@@ -33,7 +33,7 @@ Do not write a topic that an existing post already answers. Check `src/data/post
 | 24 | skipped: covered by meeting-cost-per-minute (live timer section) | Meeting cost timer: does a live ticker change behaviour? | meeting-cost-timer | "meeting cost timer", "meeting cost ticker", "meeting cost clock", "meeting cost calculator live" |
 | 25 | done 2027-01-01 | Employee cost to revenue ratio | employee-cost-to-revenue-ratio | "employee cost to revenue ratio", "employee cost vs revenue" |
 | 26 | skipped: too close to too-many-meetings-at-work | How to improve productivity at work by fixing meetings | improve-productivity-at-work | "how to improve productivity at work", "increase productivity at work" |
-| 27 | todo | Sprint planning meeting: agenda and length | sprint-planning-meeting | "how long should a sprint planning meeting be" |
+| 27 | done 2027-01-02 | Sprint planning meeting: agenda and length | sprint-planning-meeting | "how long should a sprint planning meeting be" |
 | 28 | skipped: same content as existing cost posts, only in pounds | Meeting cost calculator UK: what meetings cost in pounds | meeting-cost-uk | "meeting cost calculator uk", "salary per hour in uk" |
 | 29 | skipped: too thin on its own; fold into #8 | Stand-up meetings in the age of AI | standup-meetings-after-ai | "standup meetings after ai" |
 | 30 | skipped: covered by how-to-run-shorter-meetings | How to end meetings on time | end-meetings-on-time | "how to deal with too many meetings", Google: "meeting cost timer" |
